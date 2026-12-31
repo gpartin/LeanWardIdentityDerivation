@@ -8,7 +8,7 @@ This is a **classical finite-lattice result**. It does not derive a quantum Gold
 
 ## Reproduce
 
-The release candidate uses Lean 4.37.0 and exact dependency commits in `lakefile.toml` and `lake-manifest.json`.
+The verified release uses Lean 4.37.0 and exact dependency commits in `lakefile.toml` and `lake-manifest.json`.
 
 ```sh
 lake exe cache get
@@ -18,3 +18,9 @@ python3 verify.py
 The verification script builds the complete library and audits the principal theorem dependencies. For local C19Workspace builds, use its registered shared-version research preflight and reviewed shared package overrides. Do not fetch a separate Mathlib cache or install a separate toolchain. The fresh checkout command above is for independent hosted or standalone reproduction.
 
 See [DERIVATION.md](DERIVATION.md) for the stage map, assumptions, and red-team findings.
+
+## Research preprint
+
+- [Published v1.0](https://doi.org/10.5281/zenodo.25838761) and [concept DOI](https://doi.org/10.5281/zenodo.25838760).
+- [Manuscript archive](paper/README.md); [exact verified proof](https://github.com/gpartin/LeanWardIdentityDerivation/tree/fe1d43e2005c407f2e54014bd55f69c2c051907f) and [successful Lean 4.37.0 owner audit](https://github.com/gpartin/LeanWardIdentityDerivation/actions/runs/52988856483).
+- Owner-verified classical result, not LeanPool acceptance, peer review, or experimental confirmation.

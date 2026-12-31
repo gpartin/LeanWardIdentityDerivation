@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=27mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title{\textbf{Classical Phase Ward Identities on an Occupied Reciprocal Cubic Lattice}\\[4pt]\large Exact two-field force covariance and distinct gapless phase directions in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 31, 2026 \\ Version 1.0}
+\hypersetup{pdftitle={Classical Phase Ward Identities on an Occupied Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\begin{document}
+\maketitle
+\begin{center}\color{labteal}\fbox{\textbf{PREPRINT 1.0 --- Owner proof verified; not peer reviewed}}\end{center}
+\begin{abstract}
+We formalize a classical phase-symmetry identity for the reciprocal two-field cubic lattice with its unchanged directed area interaction and direct substrate spring. Its complete native force is equivariant under independent global unit-complex rotations of the matter and substrate fields, for every state in the specified lattice force model. We derive the rotating-frame relative equilibrium of the occupied background used in an existing Goldstone-type proof, and establish two independent nonzero phase directions with exactly zero derivative of the full rotating-frame force defect. The earlier finite-pitch spectral branches and derivatives of exact native histories are reused on the same background. A new ratio-injectivity result proves that the branches approach distinct field-phase mixtures. The spectral branches are not derived from force covariance alone. These are classical model-level mathematical statements, not the quantum Ward--Takahashi identity, a quantum Goldstone particle, a general Fr\'echet Hessian theorem, or experimental evidence.
+\end{abstract}
+\noindent\textbf{Keywords:} classical Ward identity; global phase symmetry; force covariance; Goldstone-type modes; finite lattice; Lean 4.
+
+\section{Exact native model and the classical question}
+The original Ward identity in electrodynamics is a quantum result \cite{ward}. Here Ward denotes a classical symmetry identity: an invariance or covariance of specified dynamical expressions and their directional variations. No quantum correlator, gauge field, or current-vertex identity is introduced. Our objective is to check the full force relation, not just a particular component or chosen spectral root, and connect it to the prepared occupied solution used in the earlier Goldstone-type result \cite{goldstone,gsw,ourGoldstone}.
+
+Each lattice site stores $\Psi_i,\chi_i\in\C^3$. The six face neighbors have weight 2 and twelve edge neighbors weight 1. Let $D$ denote the nonzero offsets and $\mathcal L$ the positive weighted difference operation:
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D} w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i.
+\end{align*}
+For the V3.7/v40.5 action with vacuum magnitude 19 and equal kinetic weights, the native acceleration pair is
+\begin{align}
+F_{\Psi,i}(q)&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\label{eq:force1}\\
+F_{\chi,i}(q)&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.\label{eq:force2}
+\end{align}
+Here $q=(\Psi,\chi)$ and both fields remain part of the force. The native centered update is $q_{n+2}=2q_{n+1}-q_n+h^2 F(q_{n+1})$, with $h=1/19$ on the occupied provider orbit. The Lean statements quantify over the pinned native lattice type and retain its geometric assumptions.
+
+\section{From action variation to independent force phases}
+The common global phase tangent has a vanishing full Lagrangian directional derivative, with velocities varied consistently. The declaration \code{full\_action\_first\_ward} imports this exact Noether identity from the published formalization \cite{noether} rather than deriving it a second time. The separate matter-potential identity is also checked by application; no equilibrium is needed for these first variations.
+
+Define for unit complex numbers $z_\Psi,z_\chi$ the global phase rotation
+\[
+R(z_\Psi,z_\chi)q=(z_\Psi\Psi,z_\chi\chi),\qquad |z_\Psi|^2=|z_\chi|^2=1.
+\]
+The force covariance checked here is
+\begin{equation}
+ F(R(z_\Psi,z_\chi)q)=R(z_\Psi,z_\chi)F(q).
+ \label{eq:ward}
+\end{equation}
+For intuition, $W$ and $G$ acquire the product phase $z_\chi z_\Psi$ while $H$ acquires $z_\chi$; conjugate fields cancel the other phase in each force. Densities are unchanged. Thus the area interaction rotates each output by its own field's phase, and the direct substrate spring rotates with the substrate. The formal proof of the independent substrate rotation explicitly checks local force, transport channels, stencil and response, and combines this with the existing matter rotation. It does not assume a spectral model or restrict the force to a prepared state. In Lean, \code{vectorForce\_rotateChi} and \code{full\_force\_two\_phase\_ward} establish~\eqref{eq:ward}.
+
+\section{Full-force zero response on the occupied orbit}
+Let $q_*$ denote the actual provider seed, with squared substrate magnitude 144 and positive matter occupation. For its signed native matter-rotation rate parameter $r$ define the full relative defect by
+\[
+ \mathcal D_r(q)_i=(F_{\Psi,i}(q)-r\Psi_i,\;F_{\chi,i}(q)).
+\]
+The proof uses the provider value $-\operatorname{restRate}(\operatorname{seed})$. The declaration\\ \code{occupied\_seed\_relative\_equilibrium} checks $\mathcal D_r(q_*)=0$ using the native homogeneous forces and polarized vector-layer force. This is an exact force balance for the prepared rotating state, not a universal equilibrium postulate or static vacuum.
+
+Because the defect transforms with $R$, both phase rotations of this same seed are also relative equilibria. Put $R_\Psi(t)=R(e^{it},1)$ and $R_\chi(t)=R(1,e^{it})$. The pair of declarations combined in \code{occupied\_seed\_full\_force\_zero\_modes} check at every site in the specified lattice,
+\begin{equation}
+ \left.\frac{d}{dt}\mathcal D_r(R_\Psi(t)q_*)_i\right|_{t=0}=0,
+ \qquad
+ \left.\frac{d}{dt}\mathcal D_r(R_\chi(t)q_*)_i\right|_{t=0}=0.
+ \label{eq:zero}
+\end{equation}
+Each defect path is identically zero. The occupied tangents are nonzero: the matter-angle and substrate-angle derivatives have amplitudes $a_\Psi,a_\chi>0$ and disjoint angular support. A vanishing linear combination in both angular components forces both coefficients to be zero. This is the content of \code{occupied\_seed\_phase\_independence}.
+
+The distinction in~\eqref{eq:zero} matters: it is the derivative of the \emph{complete} two-field force defect, not of a particular selected real or imaginary coordinate. A full Fr\'echet Hessian operator theorem is not asserted.
+
+\section{Distinct gapless directions of the same occupied state}
+The existing Goldstone provider constructs two classical acoustic branches from separated root bands
+\[
+ 0.064<s_-<0.065,\qquad 2.486<s_+<2.487.
+\]
+On growing periodic native boxes, the fundamental pitch decreases, and the provider proves positive-branch native frequency tends to zero with phase-speed asymptote $\omega/p\to\sqrt{6s}$. The nonzero regularized angular limit has form
+\[
+ (0,A_s,0,r_sA_s),\qquad A_s\ne0,
+ \qquad r_s=-\frac{a_\Psi a_\chi\,\gamma}{\operatorname{regulatorGap}(\operatorname{seed},s)}.
+\]
+Here $\gamma$ is the pinned nonzero provider coefficient. The regulator denominators are nonzero in the certified bands, and the regulator gap is affine in $s$ with nonzero slope. The Ward extension checks $r_s=r_t$ forces equal regulator gaps and hence $s=t$, using the nonzero numerator. The disjoint root bands imply $r_{s_-}\ne r_{s_+}$. No prescribed angular ratio is inserted. Thus the certified branches approach distinct field-phase mixtures in the two-angle span.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Ward-schematic.png}
+\caption{Conceptual diagram of the covariance and occupied force-zero paths (left), and non-collinear limiting angular mixtures (right). The arrows are symbolic, not numerical eigenvectors, simulated trajectories, actual signs, or measured directions.}
+\end{figure}
+
+The final declaration \code{occupied\_classical\_ward\_goldstone\_certificate} checks a conjunction: exact occupied force balance; two exact-history phase derivatives for every native step on the finite site type; two complete force-defect derivatives; and existence of distinct branch ratios. This is not a proof of the spectral branches solely from symmetry. Their independently certified spectral construction remains required \cite{ourGoldstone}.
+
+\section{Verification map and limitations}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.42\linewidth}p{.52\linewidth}@{}}
+\toprule
+Formal module & Checked role \\
+\midrule
+FirstWard & Exact Noether handoff and first variation \\
+ChiForceWard, TwoPhaseWard & Independent substrate covariance; two-field global phase covariance \\
+OccupiedSeed, OccupiedWard & Exact relative equilibrium; independent nonzero tangents \\
+NativeForceZeroModes & Two complete defect-path derivatives \\
+ModeIndependence, FinalCertificate & Ratio injectivity, distinct gapless mixtures, same-seed certificate \\
+\bottomrule
+\end{tabular}
+\end{center}
+The occupied state is prepared, with neither dynamical selection from generic initial data nor nonlinear orbital stability established. The branch limit enlarges native boxes and is not a fixed physical ruler/clock refinement. No claim is made about quantum particles, measurement, electric charge identification, a full interacting gauge theory, or physical validation. The ordinary symmetry principle is not novel by itself; the contribution is its exact machine-checked application to the specified native force and occupied background with an explicit spectral handoff. A more general Fr\'echet Hessian identity, dynamical selection, and calibrated limits remain open.
+
+\section{Reproducibility and provenance}
+The exact owner-verified proof and CI receipt are
+\begin{itemize}
+\item \href{https://github.com/gpartin/LeanWardIdentityDerivation/tree/fe1d43e2005c407f2e54014bd55f69c2c051907f}{LeanWardIdentityDerivation exact source} (\code{fe1d43e});
+\item \href{https://github.com/gpartin/LeanWardIdentityDerivation/actions/runs/52988856483}{exact hosted verification run} (successful);
+\item \href{https://github.com/gpartin/C19Core/tree/0604380407f4bf6806e378802ae226bcc0826383}{C19Core} (\code{0604380}), \href{https://github.com/gpartin/LeanNoetherDerivation/tree/9e65a09ad93c69622c6a8d0d4e4b70edbe407df1}{LeanNoetherDerivation} (\code{9e65a09}), \href{https://github.com/gpartin/LeanGoldstoneDerivation/tree/6b3ab6b9c747613d04ad975720037104b0a19b0e}{LeanGoldstoneDerivation} (\code{6b3ab6b}).
+\end{itemize}
+Lean 4.37.0 and Mathlib commit \code{b19a33db3379b26e9dd8e640ee93c4f0548fca0a} are pinned by the manifest; transitive dependencies are exact. The verifier builds the owner modules, checks the seven principal theorem axiom reports, and audits compiled owner declarations for unexpected axioms. Historical 4.36.0 source is retained; the Lean theorem source is unchanged in the verified compatibility release. This is an owner preprint, not LeanPool acceptance or peer review. The proof and manuscript preparation used AI assistance (ChatGPT and Codex); the author remains responsible for scope and claims.
+
+\begin{thebibliography}{9}
+\bibitem{ward} J. C. Ward, \emph{An Identity in Quantum Electrodynamics}, Phys. Rev. 78, 182 (1950). \href{https://doi.org/10.1103/PhysRev.78.182}{doi:10.1103/PhysRev.78.182}.
+\bibitem{goldstone} J. Goldstone, \emph{Field theories with superconductor solutions}, Nuovo Cimento 19, 154 (1961). \href{https://doi.org/10.1007/BF02812722}{doi:10.1007/BF02812722}.
+\bibitem{gsw} J. Goldstone, A. Salam, S. Weinberg, \emph{Broken Symmetries}, Phys. Rev. 127, 965 (1962). \href{https://doi.org/10.1103/PhysRev.127.965}{doi:10.1103/PhysRev.127.965}.
+\bibitem{noether} G. D. Partin, \emph{Exact phase-link conservation from a finite two-field lattice action: A machine-checked discrete Noether theorem} (2026). \href{https://doi.org/10.5281/zenodo.25642143}{doi:10.5281/zenodo.25642143}.
+\bibitem{ourGoldstone} G. D. Partin, \emph{Classical Gapless Phase Modes of an Occupied Reciprocal Cubic Lattice: A symmetry-to-gapless-mode certificate in Lean 4}, v1.1 (2026). \href{https://doi.org/10.5281/zenodo.25777391}{doi:10.5281/zenodo.25777391}.
+\end{thebibliography}
+\end{document}

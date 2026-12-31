@@ -7,3 +7,12 @@ authors:
     orcid: "https://orcid.org/0009-0004-0327-6528"
 repository-code: "https://github.com/gpartin/LeanWardIdentityDerivation"
 license: MIT
+preferred-citation:
+  type: article
+  title: "Classical Phase Ward Identities on an Occupied Reciprocal Cubic Lattice: Exact two-field force covariance and distinct gapless phase directions in Lean 4"
+  authors:
+    - family-names: Partin
+      given-names: Greg D.
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2026
+  doi: "10.5281/zenodo.25838761"

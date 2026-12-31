@@ -1,0 +1,16 @@
+{
+  "id": 25838761,
+  "doi": "10.5281/zenodo.25838761",
+  "title": "Classical Phase Ward Identities on an Occupied Reciprocal Cubic Lattice: Exact two-field force covariance and distinct gapless phase directions in Lean 4",
+  "repo": "LeanWardIdentityDerivation",
+  "files": {
+    "Ward-v1.pdf": "df759d2c208b2ec3cbe8c6c9d7425464",
+    "Ward-v1.tex": "4a7ebc618eede5b53f532dec79fa8bd9",
+    "Ward-schematic.png": "dd72cf1d140c7dcd97eba943b8fc42ea"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25838761",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25838760",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}

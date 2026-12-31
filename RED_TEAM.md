@@ -17,7 +17,7 @@
 
 ## Verification and release status
 
-- The original complete owner library and compiled axiom audit passed under the historical Lean 4.36.0 environment at 32fd24f03a6d7f28519200edf4e77b717ceea8fa. The aligned Lean 4.37.0 release candidate awaits hosted verification. The audited final certificate depends only on Lean's standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
+- The original complete owner library and compiled axiom audit passed under the historical Lean 4.36.0 environment at 32fd24f03a6d7f28519200edf4e77b717ceea8fa. The aligned Lean 4.37.0 exact signed source fe1d43e2005c407f2e54014bd55f69c2c051907f passed the [hosted proof and compiled owner audit](https://github.com/gpartin/LeanWardIdentityDerivation/actions/runs/52988856483) with WARD_IDENTITY_AUDIT_PASS. The audited final certificate depends only on Lean's standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
 - Search of the owner Lean sources finds no `sorry`, `admit`, `axiom`, or `unsafe` declarations. The owner modules produce no Lean warnings; inherited Noether modules emit pre-existing unused-variable warnings.
 - The owner library contains 669 Lean source lines, below the stated 1,000-line standalone LeanPool project gate. A reviewed addition to the existing Goldstone project could meet the aggregate threshold; that port has not been attempted.
-- The original research was unpublished; this compatibility release preserves the Lean proof statements while aligning the dependency closure. The LeanPool new-project freeze remains active, and no LeanPool submission, acceptance, or peer review is claimed.
+- The compatibility release preserves the Lean proof statements while aligning the dependency closure. The [published preprint](https://doi.org/10.5281/zenodo.25838761) reports this precise owner result. No LeanPool submission, acceptance, or peer review is claimed.
