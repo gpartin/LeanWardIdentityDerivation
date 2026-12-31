@@ -1,3 +1,3 @@
 module
 
-public import LeanWardIdentityDerivation.NativeForceZeroModes
+public import LeanWardIdentityDerivation.FinalCertificate
