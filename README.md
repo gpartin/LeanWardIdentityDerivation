@@ -8,13 +8,13 @@ This is a **classical finite-lattice result**. It does not derive a quantum Gold
 
 ## Reproduce
 
-The project uses Lean 4.36.0 and exact dependency commits in `lakefile.toml` and `lake-manifest.json`.
+The release candidate uses Lean 4.37.0 and exact dependency commits in `lakefile.toml` and `lake-manifest.json`.
 
 ```sh
 lake exe cache get
 python3 verify.py
 ```
 
-The verification script builds the complete library and audits the principal theorem dependencies. For local C19Workspace builds, run its cache preflight first and pass `--packages=.lake/package-overrides.json` to `verify.py`.
+The verification script builds the complete library and audits the principal theorem dependencies. For local C19Workspace builds, use its registered shared-version research preflight and reviewed shared package overrides. Do not fetch a separate Mathlib cache or install a separate toolchain. The fresh checkout command above is for independent hosted or standalone reproduction.
 
 See [DERIVATION.md](DERIVATION.md) for the stage map, assumptions, and red-team findings.

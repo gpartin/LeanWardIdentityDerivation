@@ -1,3 +1,7 @@
+## Shared Lean 4.37.0 owner environment
+
+Use the current C19Workspace registry and its `research-preflight` guard before any owner build. If the owner or dependency lock is not approved, stop and coordinate a registration or use hosted verification. Do not run bare Lake to create duplicate Mathlib packages or install another Lean toolchain.
+
 ## One shared LeanPool checkout (required for every candidate)
 
 Run `python -X utf8 c19.py leanpool status` before any downstream port.

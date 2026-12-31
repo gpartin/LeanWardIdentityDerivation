@@ -9,9 +9,9 @@ from pathlib import Path
 def main() -> None:
     root = Path(__file__).resolve().parent
     options = sys.argv[1:]
-    subprocess.run(["lake", *options, "build"], cwd=root, check=True)
+    subprocess.run(["lake", *options, "build", "LeanWardIdentityDerivation", "LeanWardIdentityDerivation.Audit"], cwd=root, check=True)
     report = subprocess.check_output(
-        ["lake", *options, "build", "LeanWardIdentityDerivation.Audit"],
+        ["lake", *options, "env", "lean", "-DwarningAsError=true", "LeanWardIdentityDerivation/Audit.lean"],
         cwd=root,
         encoding="utf-8",
     )
@@ -28,6 +28,19 @@ def main() -> None:
         if unexpected:
             raise SystemExit(f"Unexpected axioms: {sorted(unexpected)}")
     print(report, end="")
+    audit = subprocess.check_output(
+        ["lake", *options, "env", "lean", "-DwarningAsError=true", "ProofAudit.lean"],
+        cwd=root, encoding="utf-8",
+    )
+    expected_modules = {"LeanWardIdentityDerivation"} | {
+        "LeanWardIdentityDerivation." + f.stem
+        for f in (root / "LeanWardIdentityDerivation").glob("*.lean")
+    }
+    audited_modules = set(re.findall(r"CHECKED_MODULE (LeanWardIdentityDerivation[\w.]*)", audit))
+    if audited_modules != expected_modules:
+        raise SystemExit(f"Unexpected module audit coverage: {audited_modules ^ expected_modules}")
+    print(audit, end="")
+    print("WARD_IDENTITY_AUDIT_PASS")
 
 
 if __name__ == "__main__":

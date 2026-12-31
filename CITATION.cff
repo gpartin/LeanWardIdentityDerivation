@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it."
+title: "Classical Phase Ward Identities on an Occupied Reciprocal Cubic Lattice"
+authors:
+  - family-names: Partin
+    given-names: Greg D.
+    orcid: "https://orcid.org/0009-0004-0327-6528"
+repository-code: "https://github.com/gpartin/LeanWardIdentityDerivation"
+license: MIT

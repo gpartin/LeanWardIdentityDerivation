@@ -17,7 +17,7 @@
 
 ## Verification and release status
 
-- The complete owner library and compiled axiom audit pass under the pinned C19Workspace Lean environment. The audited final certificate depends only on Lean's standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
+- The original complete owner library and compiled axiom audit passed under the historical Lean 4.36.0 environment at 32fd24f03a6d7f28519200edf4e77b717ceea8fa. The aligned Lean 4.37.0 release candidate awaits hosted verification. The audited final certificate depends only on Lean's standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
 - Search of the owner Lean sources finds no `sorry`, `admit`, `axiom`, or `unsafe` declarations. The owner modules produce no Lean warnings; inherited Noether modules emit pre-existing unused-variable warnings.
 - The owner library contains 669 Lean source lines, below the stated 1,000-line standalone LeanPool project gate. A reviewed addition to the existing Goldstone project could meet the aggregate threshold; that port has not been attempted.
-- The local GitHub CLI credentials are invalid, the signed-in browser is unavailable, and the shared LeanPool checkout is locked by another worker. The LeanPool new-project freeze is also active. No owner public repository or LeanPool PR has been created, and no hosted check is claimed.
+- The original research was unpublished; this compatibility release preserves the Lean proof statements while aligning the dependency closure. The LeanPool new-project freeze remains active, and no LeanPool submission, acceptance, or peer review is claimed.

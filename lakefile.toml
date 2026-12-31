@@ -7,14 +7,14 @@ name = "LeanWardIdentityDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
 
 [[require]]
 name = "LeanNoetherDerivation"
 git = "https://github.com/gpartin/LeanNoetherDerivation.git"
-rev = "c593fb571d8d64df9ac62181028e6f58efba1474"
+rev = "9e65a09ad93c69622c6a8d0d4e4b70edbe407df1"
 
 [[require]]
 name = "LeanGoldstoneDerivation"
 git = "https://github.com/gpartin/LeanGoldstoneDerivation.git"
-rev = "f09d589af3185a4defd0c603f5ddede08e913eb8"
+rev = "6b3ab6b9c747613d04ad975720037104b0a19b0e"

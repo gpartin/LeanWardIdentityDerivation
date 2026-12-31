@@ -15,3 +15,5 @@ jobs:
           build: false
           use-mathlib-cache: true
       - run: python3 verify.py
+      - name: Check pinned inputs unchanged
+        run: git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json

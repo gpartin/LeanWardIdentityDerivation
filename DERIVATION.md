@@ -8,7 +8,13 @@ Required gates: (1) compile checked applications of Noether action invariance an
 
 Disallowed: a hand-inserted zero eigenvalue, an assumed massless particle, a quantum correlation function, a new gauge field or force, an unproved identification of a conserved charge with electric charge, mixing separate occupied histories, or calling a growing native box fixed measured scale. A generic symmetry lemma alone does not complete the action-to-mode chain.
 
-Closest declarations and pins from `c19.py before NEW`:
+The following discovery pins describe the historical 4.36.0 development at 32fd24f03a6d7f28519200edf4e77b717ceea8fa. The production 4.37.0 closure is pinned in the current manifest:
+
+- C19Core `0604380407f4bf6806e378802ae226bcc0826383`
+- LeanNoetherDerivation `9e65a09ad93c69622c6a8d0d4e4b70edbe407df1`
+- LeanGoldstoneDerivation `6b3ab6b9c747613d04ad975720037104b0a19b0e`
+
+Historical closest declarations and pins from `c19.py before NEW`:
 
 - C19Core `c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`: `C19Core.CoarseGraining.vectorForce_rotate` gives the exact full native force equivariance for a global matter phase. `MatterCharge.phase_variation` gives the infinitesimal matter-phase potential identity. Import and generalize where the full two-field coupling requires it.
 - LeanNoetherDerivation `c593fb571d8d64df9ac62181028e6f58efba1474`: `LeanNoether.substrateC19Lagrangian_phase_invariant` gives separate global phase invariance for Psi and chi. It pins older C19Core `08d4e14fc0b26857a08f631224cb58794a5abeae`; the native `C19Core/Action.lean` bytes have no diff between that pin and the selected `c4cc12f` pin. Actual consumer compilation remains required.
