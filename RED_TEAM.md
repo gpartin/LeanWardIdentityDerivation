@@ -25,9 +25,11 @@
 - The compatibility release preserves the Lean proof statements while aligning the dependency closure. The [published preprint](https://doi.org/10.5281/zenodo.25838761) reports this precise owner result. The archived proof snapshot is owner-verified, not an assertion of LeanPool acceptance or peer review.
 - The extension is not part of that published preprint. Its new orbit result remains a classical global symmetry statement; it does not establish a full Hessian, spontaneous selection of the occupied seed, or quantum particles.
 
-- The reviewed downstream head `7e27aa9d1e57232d7dcfa276ebc74652f4c4297f`
-  changes the main registration and exercise to the full-force covariance
-  theorem and credits the pooled Noether supporting identities. It leaves
-  all 18 production proof modules unchanged relative to the proposed port.
-  Review approval is conditional on required hosted CI. No owner theorem
-  or published paper is changed by this scope clarification.
+- The reviewed downstream scope repair `7e27aa9d1e57232d7dcfa276ebc74652f4c4297f`
+  changed the main registration and exercise to the full-force covariance
+  theorem and credits the pooled Noether supporting identities. The final
+  head `895b9e2340e015bb8d4fcd530e8a45a0c504b0c8` uses a direct theorem wrapper;
+  all 18 production proof modules remain unchanged relative to the proposed
+  port. LeanPool PR #1823 merged at `e17b20495593b6877267a3fdd9856c17959b4e30`
+  on January 1, 2027. No owner theorem or published paper is changed by this
+  acceptance metadata.

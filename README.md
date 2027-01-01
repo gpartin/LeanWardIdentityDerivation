@@ -15,11 +15,11 @@ published preprint's claims. It also proves that the complete action is
 constant along the same two-angle paths for arbitrary native states and
 velocities, using the pinned Noether action theorem.
 
-## LeanPool submission scope and reuse
+## LeanPool acceptance and reuse
 
-The reviewed [LeanPool PR #1823](https://github.com/LeanPool/lean-pool/pull/1823)
-selects [`C19Ward.full_force_two_phase_ward`](https://github.com/LeanPool/lean-pool/blob/7e27aa9d1e57232d7dcfa276ebc74652f4c4297f/LeanPool/C19WardIdentity/TwoPhaseWard.lean)
-as its main result and exercises that theorem in its challenge/submission pair.
+The accepted [LeanPool PR #1823](https://github.com/LeanPool/lean-pool/pull/1823)
+merged on January 1, 2027, and registers the main result [`C19Ward.full_force_two_phase_ward`](https://github.com/LeanPool/lean-pool/blob/e17b20495593b6877267a3fdd9856c17959b4e30/LeanPool/C19WardIdentity/TwoPhaseWard.lean)
+in its [project card](https://github.com/LeanPool/lean-pool/blob/e17b20495593b6877267a3fdd9856c17959b4e30/LeanPool/projects/c19-ward-identity.yaml) and exercises that theorem in its challenge/submission pair.
 For every native lattice and vector layer, two complex phase factors with
 unit norm-squared rotate the full native force in exactly the same way as
 the original fields. The new substrate (chi) force argument checks local
@@ -29,15 +29,16 @@ force covariance. No occupied equilibrium is required by this force theorem.
 The action-angle invariance `C19Ward.action_angle_invariant` and the first
 two-angle Ward identities `C19Ward.action_two_angle_first_ward` are supporting
 consequences of the existing pooled Noether theorem
-[`LeanNoether.substrateC19Lagrangian_phase_invariant`](https://github.com/LeanPool/lean-pool/tree/7e27aa9d1e57232d7dcfa276ebc74652f4c4297f/LeanPool/GlobalPhaseNoether).
+[`LeanNoether.substrateC19Lagrangian_phase_invariant`](https://github.com/LeanPool/lean-pool/tree/e17b20495593b6877267a3fdd9856c17959b4e30/LeanPool/GlobalPhaseNoether).
 They are not claimed as independent new action symmetry results.
 The separately imported Goldstone spectral theorem still supplies the
 finite-pitch branches; force covariance does not establish them on its own.
 
-The scope repair is pinned to reviewed head
-`7e27aa9d1e57232d7dcfa276ebc74652f4c4297f`, derived from unchanged owner
-source `f49a071383f3e1624d65a6c0f62f0aa3fb6af53b`. The reviewer approved
-that head pending required CI. This is a classical global phase-force identity,
+The accepted project is pinned to merge `e17b20495593b6877267a3fdd9856c17959b4e30`
+from final reviewed head `895b9e2340e015bb8d4fcd530e8a45a0c504b0c8`, derived
+from unchanged owner proof source `f49a071383f3e1624d65a6c0f62f0aa3fb6af53b`.
+The reviewer scope repair and subsequent direct theorem wrapper changed no
+production proof modules. This is a classical global phase-force identity,
 not a quantum Ward–Takahashi identity, physical electron, local gauge field,
 or claim of experimental validation. The earlier published preprint's
 immutable proof snapshot and claims remain unchanged.
