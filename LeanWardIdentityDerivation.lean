@@ -1,3 +1,3 @@
 module
 
-public import LeanWardIdentityDerivation.FinalCertificate
+public import LeanWardIdentityDerivation.ActionAngle

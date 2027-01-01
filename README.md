@@ -6,6 +6,15 @@ The key native theorem is `C19Ward.occupied_seed_full_force_zero_modes`. Both oc
 
 This is a **classical finite-lattice result**. It does not derive a quantum Goldstone particle, prove that the occupied background is dynamically selected, establish fixed-physical-scale continuum convergence, or formalize a full Frechet Hessian identity. The finite-pitch branch theorem comes from `LeanGoldstoneDerivation`; phase symmetry and force covariance alone do not prove that spectral theorem.
 
+The local research extension proves the exact two-phase rotation group law,
+zero complete force defect along arbitrary paths on the two-phase equilibrium
+orbit, and finite-phase independence on the occupied seed. Both phases can be
+recovered separately from its nonzero matter and χ coordinates. This extends
+the released infinitesimal statement without changing the action or the
+published preprint's claims. It also proves that the complete action is
+constant along the same two-angle paths for arbitrary native states and
+velocities, using the pinned Noether action theorem.
+
 ## Reproduce
 
 The verified release uses Lean 4.37.0 and exact dependency commits in `lakefile.toml` and `lake-manifest.json`.
