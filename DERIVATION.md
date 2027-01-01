@@ -28,4 +28,33 @@ The owner build now proves the complete full-vector force covariance under two i
 
 Red-team finding: `occupied_seed_ward_and_branches` bundles compatible results on the *same background* but does not prove the Goldstone spectral branches from the Ward identity alone. Their separate spectral argument remains required. The native force-path derivative is not yet formalized as a full Frechet Hessian operator identity. The periodic-box limit is not a fixed-physical-scale continuum limit, and the prepared occupied seed is not proved dynamically selected. These are claim boundaries, not silently satisfied gates.
 
-The released proof library at 28ac6e6 had 669 nonblank, noncomment Lean lines. The local research extension adds the exact phase group law, two-parameter force-defect orbit, occupied-seed finite-phase injectivity, and additive angle coordinates. It exceeds 1,000 such lines in the current branch. Porting and submission remain pending a separate LeanPool precheck and review. The new-project freeze is a release gate, not a mathematical counterexample.
+The released proof library at 28ac6e6 had 669 nonblank, noncomment Lean lines. The local research extension adds the exact phase group law, two-parameter force-defect orbit, occupied-seed finite-phase injectivity, and additive angle coordinates. It exceeds 1,000 such lines in the current branch. The original new-project freeze and porting requirements were historical release gates, not mathematical counterexamples. The expanded project has since passed its precheck and been submitted as LeanPool PR #1823.
+
+## Reviewed registration and source parity
+
+The reviewed [LeanPool project card](https://github.com/LeanPool/lean-pool/blob/7e27aa9d1e57232d7dcfa276ebc74652f4c4297f/LeanPool/projects/c19-ward-identity.yaml)
+at head `7e27aa9d1e57232d7dcfa276ebc74652f4c4297f` registers
+`C19Ward.full_force_two_phase_ward` as the principal declaration, with the
+corresponding challenge/submission. This theorem holds for every native
+lattice and vector layer and two unit complex phase factors. It combines
+the proved complete chi-force covariance (local and transported responses)
+with the existing matter-phase force covariance, without an equilibrium
+or spectral premise.
+
+The action-angle invariance and first angle responses are supporting
+consequences of the existing pooled
+`LeanNoether.substrateC19Lagrangian_phase_invariant` through
+`exact_action_two_phase_handoff` and constancy along the phase orbit.
+The separate Goldstone theorem remains responsible for the finite-pitch
+spectral branches.
+
+The reviewer changed the project root's imports and generated heading,
+the registered exercise pair, formalization metadata and project card.
+All 18 production proof modules were unchanged in that review repair.
+The standalone owner source already proves the main force declaration.
+The initial downstream port adapts provider imports (pooled Noether,
+Gauge matter-phase and Goldstone), uses its existing affine velocity-line
+name, drops an unused finite-site context variable from FinalCertificate,
+and removes diagnostic checks. No review-induced mathematical backport
+is required. Reviewer approval was subject to required hosted CI at the
+stated reviewed head; no physical validation is claimed.
