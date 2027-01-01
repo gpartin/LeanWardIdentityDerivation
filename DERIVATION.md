@@ -28,12 +28,12 @@ The owner build now proves the complete full-vector force covariance under two i
 
 Red-team finding: `occupied_seed_ward_and_branches` bundles compatible results on the *same background* but does not prove the Goldstone spectral branches from the Ward identity alone. Their separate spectral argument remains required. The native force-path derivative is not yet formalized as a full Frechet Hessian operator identity. The periodic-box limit is not a fixed-physical-scale continuum limit, and the prepared occupied seed is not proved dynamically selected. These are claim boundaries, not silently satisfied gates.
 
-The released proof library at 28ac6e6 had 669 nonblank, noncomment Lean lines. The local research extension adds the exact phase group law, two-parameter force-defect orbit, occupied-seed finite-phase injectivity, and additive angle coordinates. It exceeds 1,000 such lines in the current branch. The original new-project freeze and porting requirements were historical release gates, not mathematical counterexamples. The expanded project has since passed its precheck and been submitted as LeanPool PR #1823.
+The released proof library at 28ac6e6 had 669 nonblank, noncomment Lean lines. The local research extension adds the exact phase group law, two-parameter force-defect orbit, occupied-seed finite-phase injectivity, and additive angle coordinates. It exceeds 1,000 such lines in the current branch. The original new-project freeze and porting requirements were historical release gates, not mathematical counterexamples. The expanded project has since passed its precheck and been accepted as LeanPool PR #1823.
 
-## Reviewed registration and source parity
+## Accepted registration and source parity
 
-The reviewed [LeanPool project card](https://github.com/LeanPool/lean-pool/blob/7e27aa9d1e57232d7dcfa276ebc74652f4c4297f/LeanPool/projects/c19-ward-identity.yaml)
-at head `7e27aa9d1e57232d7dcfa276ebc74652f4c4297f` registers
+The accepted [LeanPool project card](https://github.com/LeanPool/lean-pool/blob/e17b20495593b6877267a3fdd9856c17959b4e30/LeanPool/projects/c19-ward-identity.yaml)
+at merge `e17b20495593b6877267a3fdd9856c17959b4e30` registers
 `C19Ward.full_force_two_phase_ward` as the principal declaration, with the
 corresponding challenge/submission. This theorem holds for every native
 lattice and vector layer and two unit complex phase factors. It combines
@@ -56,5 +56,8 @@ The initial downstream port adapts provider imports (pooled Noether,
 Gauge matter-phase and Goldstone), uses its existing affine velocity-line
 name, drops an unused finite-site context variable from FinalCertificate,
 and removes diagnostic checks. No review-induced mathematical backport
-is required. Reviewer approval was subject to required hosted CI at the
-stated reviewed head; no physical validation is claimed.
+is required. The final reviewed head `895b9e2340e015bb8d4fcd530e8a45a0c504b0c8`
+uses the direct full-force theorem in the exercise wrapper, with unchanged
+theorem statement and production proof modules. LeanPool PR #1823 merged on
+January 1, 2027 at `e17b20495593b6877267a3fdd9856c17959b4e30`; no physical validation
+is claimed.
